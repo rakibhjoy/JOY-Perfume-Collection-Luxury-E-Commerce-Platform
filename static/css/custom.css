@@ -1,0 +1,239 @@
+/* ============================================
+   LUXE — Custom CSS
+   ============================================ */
+
+/* Custom Scrollbar (in addition to base.html) */
+::selection {
+    background: rgba(212, 175, 55, 0.3);
+    color: #fff;
+}
+
+/* Loading Screen */
+#loadingScreen {
+    z-index: 9999;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loadingScreen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Scroll Progress */
+#scrollProgress {
+    transition: width 0.1s linear;
+}
+
+/* ---- Glass Morphism ---- */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Product Card ---- */
+.product-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+/* ---- Gold Glow Effect ---- */
+.gold-glow {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), 0 0 40px rgba(212, 175, 55, 0.05);
+}
+.gold-glow-strong {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.1);
+}
+
+/* ---- Gradient Text ---- */
+.gradient-text {
+    background: linear-gradient(135deg, #D4AF37, #F5E6A3, #D4AF37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ---- Navbar ---- */
+.navbar-scrolled {
+    background: rgba(15, 15, 15, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* ---- Shimmer / Skeleton ---- */
+.shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.08) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ---- Floating Animation ---- */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ---- Particles ---- */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(212, 175, 55, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ---- Zoom on Hover (Product Detail Images) ---- */
+.zoom-container {
+    overflow: hidden;
+    cursor: zoom-in;
+}
+.zoom-container:hover img {
+    transform: scale(1.5);
+}
+.zoom-container img {
+    transition: transform 0.3s ease;
+    transform-origin: var(--zoom-x, center) var(--zoom-y, center);
+}
+
+/* ---- Star Rating Inputs ---- */
+.star-rating input[type="radio"] {
+    display: none;
+}
+.star-rating label {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.15);
+    transition: color 0.2s;
+}
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input[type="radio"]:checked ~ label {
+    color: #D4AF37;
+}
+
+/* ---- Toast Notifications ---- */
+.toast-enter {
+    animation: toastIn 0.4s ease forwards;
+}
+.toast-exit {
+    animation: toastOut 0.3s ease forwards;
+}
+@keyframes toastIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toastOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* ---- Back-to-Top Button ---- */
+#backToTop {
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+#backToTop:not(.show) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+/* ---- Custom Scrollbar ---- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+}
+
+/* ---- Flash Sale Countdown ---- */
+.countdown-box {
+    min-width: 60px;
+}
+.countdown-box .number {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Responsive Helpers ---- */
+@media (max-width: 768px) {
+    .product-card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* ---- Page Transitions ---- */
+.page-content {
+    animation: fadeInUp 0.5s ease forwards;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---- Swiper Overrides ---- */
+.swiper-pagination-bullet {
+    background: rgba(255, 255, 255, 0.3) !important;
+    opacity: 1 !important;
+}
+.swiper-pagination-bullet-active {
+    background: #D4AF37 !important;
+}
+.swiper-button-next,
+.swiper-button-prev {
+    color: #D4AF37 !important;
+    --swiper-navigation-size: 28px;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 18px !important;
+    font-weight: bold;
+}
+
+/* ---- Image Placeholder ---- */
+.img-placeholder {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(109, 26, 54, 0.05) 100%);
+}
+
+/* ---- AOS Override for reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+    [data-aos] {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}

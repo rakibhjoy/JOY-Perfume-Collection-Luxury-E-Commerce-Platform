@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order History — LUXE{% endblock %}
+
+{% block content %}
+
+<section class="pt-32 pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex items-center justify-between mb-8" data-aos="fade-up">
+            <div>
+                <h1 class="font-serif text-3xl text-white mb-1">My Orders</h1>
+                <p class="text-white/40 text-sm">Track and manage your orders</p>
+            </div>
+            <a href="{% url 'accounts:profile' %}" class="text-white/40 hover:text-gold text-sm transition-colors">← Profile</a>
+        </div>
+
+        {% if orders %}
+        <div class="space-y-4">
+            {% for order in orders %}
+            <a href="{% url 'accounts:order_detail' order.order_number %}"
+               class="block glass rounded-2xl p-5 md:p-6 hover:border-gold/20 border border-transparent transition-all group"
+               data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}50">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <!-- Status Icon -->
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0
+                            {% if order.status == 'delivered' %}bg-emerald-500/10
+                            {% elif order.status == 'cancelled' %}bg-red-500/10
+                            {% elif order.status == 'shipped' %}bg-blue-500/10
+                            {% else %}bg-gold/10{% endif %}">
+                            {% if order.status == 'delivered' %}
+                            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            {% elif order.status == 'shipped' %}
+                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                            {% elif order.status == 'cancelled' %}
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                            {% else %}
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <p class="text-white font-mono text-sm">{{ order.order_number }}</p>
+                            <p class="text-white/40 text-xs">{{ order.created_at|date:"M d, Y · h:i A" }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <div class="text-right">
+                            <p class="text-gold font-serif font-bold text-lg">${{ order.total_price }}</p>
+                            <p class="text-xs capitalize
+                                {% if order.status == 'delivered' %}text-emerald-400
+                                {% elif order.status == 'cancelled' %}text-red-400
+                                {% elif order.status == 'shipped' %}text-blue-400
+                                {% else %}text-yellow-400{% endif %}">{{ order.status }}</p>
+                        </div>
+                        <svg class="w-5 h-5 text-white/20 group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+
+                <!-- Items Preview -->
+                <div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/5">
+                    {% for item in order.items.all|slice:":3" %}
+                    <div class="w-10 h-10 rounded-lg overflow-hidden bg-white/5 shrink-0">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    {% if order.items.count > 3 %}
+                    <span class="text-white/30 text-xs">+{{ order.items.count|add:"-3" }} more</span>
+                    {% endif %}
+                    <span class="text-white/20 text-xs ml-auto">{{ order.items.count }} item{{ order.items.count|pluralize }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if orders.has_other_pages %}
+        <nav class="mt-10 flex justify-center items-center gap-2">
+            {% if orders.has_previous %}
+            <a href="?page={{ orders.previous_page_number }}" class="px-4 py-2 glass rounded-lg text-white/50 hover:text-gold text-sm transition-colors">← Prev</a>
+            {% endif %}
+            {% for num in orders.paginator.page_range %}
+                {% if orders.number == num %}
+                <span class="w-10 h-10 flex items-center justify-center bg-gold text-dark font-bold rounded-lg text-sm">{{ num }}</span>
+                {% elif num > orders.number|add:'-3' and num < orders.number|add:'3' %}
+                <a href="?page={{ num }}" class="w-10 h-10 flex items-center justify-center glass text-white/50 hover:text-gold rounded-lg text-sm transition-colors">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if orders.has_next %}
+            <a href="?page={{ orders.next_page_number }}" class="px-4 py-2 glass rounded-lg text-white/50 hover:text-gold text-sm transition-colors">Next →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-16" data-aos="fade-up">
+            <svg class="w-20 h-20 text-white/10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <h2 class="font-serif text-xl text-white mb-2">No orders yet</h2>
+            <p class="text-white/40 mb-6">Start shopping to see your orders here.</p>
+            <a href="{% url 'products:shop' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-gold text-dark font-semibold rounded-full hover:bg-gold-light transition-all">SHOP NOW</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

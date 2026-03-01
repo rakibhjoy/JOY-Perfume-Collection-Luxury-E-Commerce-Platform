@@ -1,0 +1,532 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}LUXE Perfume — Luxury Fragrances & Premium Scents{% endblock %}
+
+{% block content %}
+
+<!-- ========================================= -->
+<!-- HERO SECTION                              -->
+<!-- ========================================= -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-dark via-dark to-burgundy-dark"></div>
+
+    <!-- Animated grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23D4AF37&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <!-- Floating gold particles -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="particle" style="left:10%; top:20%; animation-delay:0s;"></div>
+        <div class="particle" style="left:20%; top:60%; animation-delay:1s;"></div>
+        <div class="particle" style="left:40%; top:30%; animation-delay:2s;"></div>
+        <div class="particle" style="left:60%; top:70%; animation-delay:0.5s;"></div>
+        <div class="particle" style="left:75%; top:40%; animation-delay:1.5s;"></div>
+        <div class="particle" style="left:85%; top:20%; animation-delay:2.5s;"></div>
+        <div class="particle" style="left:50%; top:80%; animation-delay:3s;"></div>
+        <div class="particle" style="left:30%; top:50%; animation-delay:0.8s;"></div>
+        <div class="particle" style="left:90%; top:60%; animation-delay:1.8s;"></div>
+        <div class="particle" style="left:15%; top:85%; animation-delay:2.2s;"></div>
+    </div>
+
+    <!-- Radial glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold/5 rounded-full blur-3xl"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+        <!-- Overline -->
+        <p id="hero-overline" class="text-gold/80 tracking-[0.3em] uppercase text-sm mb-6 opacity-0">
+            ✦ Luxury Fragrance Collection ✦
+        </p>
+
+        <!-- Main Title -->
+        <h1 id="hero-title" class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight mb-6 opacity-0">
+            The Art of
+            <span class="block gradient-text gold-text-glow">Perfumery</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p id="hero-subtitle" class="text-white/60 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed opacity-0">
+            Discover exquisite fragrances crafted by master perfumers.
+            Each scent tells a story of luxury, passion, and timeless elegance.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div id="hero-cta" class="flex flex-col sm:flex-row gap-4 justify-center opacity-0">
+            <a href="{% url 'products:shop' %}"
+               class="group relative inline-flex items-center justify-center gap-3 px-10 py-4 bg-gold text-dark font-semibold tracking-wider rounded-full overflow-hidden hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] transition-all duration-500">
+                <span class="relative z-10">SHOP NOW</span>
+                <svg class="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <div class="absolute inset-0 bg-gradient-to-r from-gold-light to-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            </a>
+            <a href="#featured"
+               class="inline-flex items-center justify-center gap-3 px-10 py-4 border border-white/20 text-white/80 font-medium tracking-wider rounded-full hover:border-gold/50 hover:text-gold transition-all duration-500">
+                EXPLORE
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-3 bg-gold rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- BRAND BAR                                 -->
+<!-- ========================================= -->
+<section class="py-12 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-center flex-wrap gap-12 opacity-40">
+            {% for brand in brands %}
+            <span class="font-serif text-lg tracking-widest text-white/60 hover:text-gold transition-colors duration-300 cursor-default">{{ brand.name|upper }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- FEATURED COLLECTION                       -->
+<!-- ========================================= -->
+<section id="featured" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Curated Selection</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Featured Collection</h2>
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for product in featured_products %}
+            <div class="product-card group rounded-2xl overflow-hidden bg-dark-card border border-white/5" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:forloop.counter0 }}00">
+                <!-- Image -->
+                <div class="relative aspect-[3/4] overflow-hidden">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                         class="product-image w-full h-full object-cover" loading="lazy">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-burgundy/20 to-dark flex items-center justify-center">
+                        <svg class="w-16 h-16 text-gold/20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    {% endif %}
+
+                    <!-- Badge -->
+                    {% if product.badge %}
+                    <span class="absolute top-4 left-4 px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full
+                        {% if product.badge == 'new' %}bg-emerald-500 text-white
+                        {% elif product.badge == 'sale' %}bg-red-500 text-white
+                        {% elif product.badge == 'bestseller' %}bg-gold text-dark
+                        {% elif product.badge == 'limited' %}bg-burgundy text-white
+                        {% endif %}">
+                        {{ product.get_badge_display }}
+                    </span>
+                    {% endif %}
+
+                    <!-- Hover Overlay -->
+                    <div class="product-overlay absolute inset-0 bg-dark/60 flex items-center justify-center gap-3">
+                        <!-- Quick View -->
+                        <a href="{{ product.get_absolute_url }}"
+                           class="w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-gold hover:border-gold hover:text-dark transition-all duration-300"
+                           title="View Details">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </a>
+                        <!-- Add to Cart -->
+                        <button onclick="addToCart({{ product.id }})"
+                                class="w-12 h-12 rounded-full bg-gold border border-gold flex items-center justify-center text-dark hover:bg-gold-light transition-all duration-300"
+                                title="Add to Cart">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        </button>
+                        <!-- Wishlist -->
+                        {% if user.is_authenticated %}
+                        <button onclick="toggleWishlist({{ product.id }}, this)"
+                                class="w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:text-red-500 hover:border-red-500/50 transition-all duration-300"
+                                title="Wishlist">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="p-5">
+                    <p class="text-gold/60 text-xs uppercase tracking-widest mb-1">{{ product.brand.name }}</p>
+                    <h3 class="font-serif text-lg text-white font-medium mb-2 group-hover:text-gold transition-colors duration-300">
+                        <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                    </h3>
+
+                    <!-- Rating -->
+                    <div class="flex items-center gap-1 mb-3">
+                        {% for i in "12345" %}
+                        {% if forloop.counter <= product.average_rating %}
+                        <svg class="w-3.5 h-3.5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        {% else %}
+                        <svg class="w-3.5 h-3.5 text-white/20" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        {% endif %}
+                        {% endfor %}
+                        <span class="text-white/30 text-xs ml-1">({{ product.review_count }})</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="flex items-center gap-2">
+                        {% if product.discount_price %}
+                        <span class="text-gold font-bold text-lg">${{ product.discount_price }}</span>
+                        <span class="text-white/30 line-through text-sm">${{ product.price }}</span>
+                        <span class="text-xs bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full">-{{ product.discount_percentage }}%</span>
+                        {% else %}
+                        <span class="text-gold font-bold text-lg">${{ product.price }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-20">
+                <p class="text-white/40 text-lg">No featured products yet. Add some in the admin panel!</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- View All -->
+        <div class="text-center mt-12" data-aos="fade-up">
+            <a href="{% url 'products:shop' %}" class="inline-flex items-center gap-2 px-8 py-3 border border-gold/30 text-gold tracking-wider text-sm rounded-full hover:bg-gold hover:text-dark transition-all duration-500">
+                VIEW ALL PRODUCTS
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- ABOUT BRAND / PARALLAX SECTION            -->
+<!-- ========================================= -->
+<section class="relative py-32 overflow-hidden">
+    <!-- Parallax background -->
+    <div class="absolute inset-0 bg-gradient-to-r from-dark via-burgundy-dark/50 to-dark"></div>
+    <div class="absolute inset-0 opacity-5" style="background-image:url('data:image/svg+xml,%3Csvg width=&quot;100&quot; height=&quot;100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Ccircle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;1&quot; fill=&quot;%23D4AF37&quot;/%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- Left: Lottie Animation -->
+            <div class="flex justify-center" data-aos="fade-right">
+                <div class="relative">
+                    <div class="w-80 h-80 rounded-full bg-gradient-to-br from-gold/10 to-burgundy/10 flex items-center justify-center border border-gold/10">
+                        <lottie-player
+                            src="https://lottie.host/d7fa535e-e8ac-47f1-846c-3a8025064951/EkjCbVfSJp.json"
+                            background="transparent"
+                            speed="1"
+                            style="width: 250px; height: 250px;"
+                            loop autoplay>
+                        </lottie-player>
+                    </div>
+                    <!-- Decorative ring -->
+                    <div class="absolute -inset-4 rounded-full border border-gold/10 animate-spin" style="animation-duration: 20s;"></div>
+                    <div class="absolute -inset-8 rounded-full border border-gold/5"></div>
+                </div>
+            </div>
+
+            <!-- Right: Text -->
+            <div data-aos="fade-left">
+                <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Our Heritage</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                    Crafted with
+                    <span class="gradient-text">Passion</span>
+                </h2>
+                <p class="text-white/60 text-lg leading-relaxed mb-6">
+                    For over a century, LUXE has been at the forefront of perfumery — blending rare ingredients
+                    from the four corners of the world into olfactory masterpieces. Each fragrance in our collection
+                    is a testament to the art of scent creation.
+                </p>
+                <p class="text-white/40 leading-relaxed mb-8">
+                    From the rolling lavender fields of Provence to the exotic spice markets of Marrakech,
+                    our master perfumers travel the globe to source the finest raw materials. The result?
+                    Fragrances that transcend time and trend.
+                </p>
+
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                        <p class="font-serif text-3xl text-gold font-bold">100+</p>
+                        <p class="text-white/40 text-sm mt-1">Fragrances</p>
+                    </div>
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                        <p class="font-serif text-3xl text-gold font-bold">50+</p>
+                        <p class="text-white/40 text-sm mt-1">Countries</p>
+                    </div>
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                        <p class="font-serif text-3xl text-gold font-bold">1M+</p>
+                        <p class="text-white/40 text-sm mt-1">Happy Clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- BEST SELLERS CAROUSEL                     -->
+<!-- ========================================= -->
+<section class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex items-end justify-between mb-12" data-aos="fade-up">
+            <div>
+                <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Most Loved</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white">Best Sellers</h2>
+            </div>
+            <div class="hidden md:flex gap-3">
+                <button id="bestseller-prev" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:border-gold hover:text-gold transition-all duration-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="bestseller-next" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:border-gold hover:text-gold transition-all duration-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Swiper Carousel -->
+        <div class="swiper bestseller-swiper" data-aos="fade-up" data-aos-delay="100">
+            <div class="swiper-wrapper pb-4">
+                {% for product in bestsellers %}
+                <div class="swiper-slide">
+                    <div class="glass rounded-2xl overflow-hidden group gold-glow-hover transition-all duration-500">
+                        <!-- Image -->
+                        <div class="relative aspect-[3/4] overflow-hidden">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                                 class="product-image w-full h-full object-cover" loading="lazy">
+                            {% else %}
+                            <div class="w-full h-full bg-gradient-to-br from-gold/10 to-burgundy/10 flex items-center justify-center">
+                                <span class="font-serif text-6xl text-gold/20">{{ product.name|first }}</span>
+                            </div>
+                            {% endif %}
+
+                            {% if product.badge %}
+                            <span class="absolute top-4 left-4 px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full
+                                {% if product.badge == 'bestseller' %}bg-gold text-dark{% else %}bg-burgundy text-white{% endif %}">
+                                {{ product.get_badge_display }}
+                            </span>
+                            {% endif %}
+
+                            <!-- Quick Actions -->
+                            <div class="product-overlay absolute inset-0 bg-dark/50 flex items-end justify-center pb-6">
+                                <button onclick="addToCart({{ product.id }})"
+                                        class="px-6 py-3 bg-gold text-dark font-semibold text-sm tracking-wider rounded-full hover:bg-gold-light transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
+                                    ADD TO BAG
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Info -->
+                        <div class="p-5 text-center">
+                            <p class="text-gold/50 text-xs uppercase tracking-widest mb-1">{{ product.brand.name }}</p>
+                            <h3 class="font-serif text-lg text-white mb-2">
+                                <a href="{{ product.get_absolute_url }}" class="hover:text-gold transition-colors">{{ product.name }}</a>
+                            </h3>
+                            <div class="flex items-center justify-center gap-2">
+                                {% if product.discount_price %}
+                                <span class="text-gold font-bold">${{ product.discount_price }}</span>
+                                <span class="text-white/30 line-through text-sm">${{ product.price }}</span>
+                                {% else %}
+                                <span class="text-gold font-bold">${{ product.price }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="swiper-slide">
+                    <div class="glass rounded-2xl p-12 text-center">
+                        <p class="text-white/40">No bestsellers yet.</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- CATEGORIES SHOWCASE                       -->
+<!-- ========================================= -->
+<section class="py-24 bg-dark-lighter">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Browse By</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Categories</h2>
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {% for cat in categories %}
+            <a href="{{ cat.get_absolute_url }}"
+               class="group glass rounded-2xl p-6 text-center hover:border-gold/30 gold-glow-hover transition-all duration-500"
+               data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-colors">
+                    <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                </div>
+                <h3 class="font-serif text-white text-sm group-hover:text-gold transition-colors">{{ cat.name }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- FLASH SALE COUNTDOWN                      -->
+<!-- ========================================= -->
+<section class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-burgundy-dark via-dark to-burgundy-dark"></div>
+    <div class="relative max-w-4xl mx-auto px-4 text-center" data-aos="zoom-in">
+        <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Limited Time Offer</p>
+        <h2 class="font-serif text-4xl md:text-6xl font-bold text-white mb-4">Flash Sale</h2>
+        <p class="text-white/60 mb-8">Up to 30% off on selected luxury fragrances</p>
+
+        <!-- Countdown Timer -->
+        <div class="flex justify-center gap-4 md:gap-8 mb-10" id="countdown">
+            <div class="glass rounded-2xl px-6 py-4 min-w-[80px]">
+                <p class="font-serif text-3xl md:text-4xl text-gold font-bold" id="countdown-days">00</p>
+                <p class="text-white/40 text-xs uppercase tracking-widest mt-1">Days</p>
+            </div>
+            <div class="glass rounded-2xl px-6 py-4 min-w-[80px]">
+                <p class="font-serif text-3xl md:text-4xl text-gold font-bold" id="countdown-hours">00</p>
+                <p class="text-white/40 text-xs uppercase tracking-widest mt-1">Hours</p>
+            </div>
+            <div class="glass rounded-2xl px-6 py-4 min-w-[80px]">
+                <p class="font-serif text-3xl md:text-4xl text-gold font-bold" id="countdown-minutes">00</p>
+                <p class="text-white/40 text-xs uppercase tracking-widest mt-1">Mins</p>
+            </div>
+            <div class="glass rounded-2xl px-6 py-4 min-w-[80px]">
+                <p class="font-serif text-3xl md:text-4xl text-gold font-bold" id="countdown-seconds">00</p>
+                <p class="text-white/40 text-xs uppercase tracking-widest mt-1">Secs</p>
+            </div>
+        </div>
+
+        <a href="{% url 'products:shop' %}?sort=price_low" class="inline-flex items-center gap-2 px-10 py-4 bg-gold text-dark font-semibold tracking-wider rounded-full hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] transition-all duration-500">
+            SHOP THE SALE
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- NEWSLETTER SECTION                        -->
+<!-- ========================================= -->
+<section class="py-24">
+    <div class="max-w-3xl mx-auto px-4 text-center" data-aos="fade-up">
+        <div class="glass rounded-3xl p-12 md:p-16 relative overflow-hidden">
+            <!-- Background decoration -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-burgundy/5 rounded-full blur-3xl"></div>
+
+            <div class="relative">
+                <p class="text-gold tracking-[0.3em] uppercase text-sm mb-4">Join the Club</p>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-4">Get Exclusive Access</h2>
+                <p class="text-white/50 mb-8 max-w-md mx-auto">
+                    Subscribe to our newsletter for early access to new launches, exclusive offers, and fragrance tips.
+                </p>
+
+                <form id="hero-newsletter" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    {% csrf_token %}
+                    <input type="email" name="email" placeholder="Enter your email" required
+                           class="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-full text-white placeholder-white/40 focus:outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20 transition-all duration-300">
+                    <button type="submit"
+                            class="px-8 py-4 bg-gold text-dark font-semibold tracking-wider rounded-full hover:bg-gold-light hover:shadow-[0_0_30px_rgba(212,175,55,0.3)] transition-all duration-300">
+                        SUBSCRIBE
+                    </button>
+                </form>
+                <p class="text-white/20 text-xs mt-4">Use code <span class="text-gold">WELCOME10</span> for 10% off your first order</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ===== GSAP HERO ANIMATION =====
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero text animations
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+        .to('#hero-overline', { opacity: 1, y: 0, duration: 0.8, delay: 1 })
+        .to('#hero-title', { opacity: 1, y: 0, duration: 1 }, '-=0.4')
+        .to('#hero-subtitle', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+        .to('#hero-cta', { opacity: 1, y: 0, duration: 0.8 }, '-=0.4');
+
+    // Parallax effect for about section
+    gsap.to('.particle', {
+        scrollTrigger: {
+            trigger: '#featured',
+            start: 'top bottom',
+            scrub: true,
+        },
+        y: -100,
+        stagger: 0.1,
+    });
+
+    // ===== BESTSELLER SWIPER =====
+    new Swiper('.bestseller-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 24,
+        loop: true,
+        autoplay: {
+            delay: 4000,
+            disableOnInteraction: false,
+        },
+        navigation: {
+            nextEl: '#bestseller-next',
+            prevEl: '#bestseller-prev',
+        },
+        breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+            1280: { slidesPerView: 4 },
+        },
+    });
+
+    // ===== COUNTDOWN TIMER =====
+    const saleEnd = new Date();
+    saleEnd.setDate(saleEnd.getDate() + 3);
+    saleEnd.setHours(23, 59, 59, 0);
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = saleEnd - now;
+        if (diff <= 0) return;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('countdown-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('countdown-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('countdown-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('countdown-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ===== NEWSLETTER FORM =====
+    document.getElementById('hero-newsletter')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        fetch('/newsletter/subscribe/', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': csrftoken },
+            body: formData,
+        })
+        .then(res => res.json())
+        .then(data => {
+            showToast(data.message, data.status === 'success' ? 'success' : 'info');
+            if (data.status === 'success') this.reset();
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist — LUXE{% endblock %}
+
+{% block content %}
+
+<section class="pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h1 class="font-serif text-4xl md:text-5xl text-white mb-2">My Wishlist</h1>
+            <div class="w-16 h-0.5 bg-gold mx-auto mb-4"></div>
+            <p class="text-white/50">{{ wishlist_items|length }} item{{ wishlist_items|length|pluralize }} saved</p>
+        </div>
+
+        {% if wishlist_items %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for item in wishlist_items %}
+            <div class="product-card glass rounded-2xl overflow-hidden group relative" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}50">
+                <!-- Remove from Wishlist -->
+                <button onclick="toggleWishlist({{ item.product.id }}); this.closest('.product-card').remove();"
+                        class="absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center rounded-full glass text-red-400 hover:bg-red-500/20 transition-all">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+
+                <a href="{{ item.product.get_absolute_url }}" class="block relative aspect-[3/4] overflow-hidden">
+                    {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-gold/10 to-burgundy/10 flex items-center justify-center">
+                        <span class="font-serif text-5xl text-gold/10">{{ item.product.name|first }}</span>
+                    </div>
+                    {% endif %}
+                    {% if item.product.badge %}
+                    <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full
+                        {% if item.product.badge == 'new' %}bg-emerald-500 text-white
+                        {% elif item.product.badge == 'sale' %}bg-red-500 text-white
+                        {% elif item.product.badge == 'bestseller' %}bg-gold text-dark
+                        {% elif item.product.badge == 'limited' %}bg-burgundy text-white{% endif %}">
+                        {{ item.product.badge }}
+                    </span>
+                    {% endif %}
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <button onclick="event.preventDefault(); addToCart({{ item.product.id }})" class="w-full px-4 py-3 bg-gold text-dark text-sm font-bold rounded-xl">ADD TO BAG</button>
+                    </div>
+                </a>
+                <div class="p-5">
+                    <p class="text-gold/50 text-xs uppercase tracking-widest mb-1">{{ item.product.brand.name }}</p>
+                    <h3 class="font-serif text-white group-hover:text-gold transition-colors">
+                        <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+                    </h3>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center gap-2">
+                            {% if item.product.discount_price %}
+                            <span class="text-gold font-bold">${{ item.product.discount_price }}</span>
+                            <span class="text-white/30 line-through text-sm">${{ item.product.price }}</span>
+                            {% else %}
+                            <span class="text-gold font-bold">${{ item.product.price }}</span>
+                            {% endif %}
+                        </div>
+                        {% if item.product.stock > 0 %}
+                        <span class="text-emerald-400/60 text-xs">In Stock</span>
+                        {% else %}
+                        <span class="text-red-400/60 text-xs">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="text-center py-16">
+            <svg class="w-20 h-20 text-white/10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <h2 class="font-serif text-xl text-white mb-2">Your wishlist is empty</h2>
+            <p class="text-white/40 mb-6">Save your favourite scents for later.</p>
+            <a href="{% url 'products:shop' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-gold text-dark font-semibold rounded-full hover:bg-gold-light transition-all">EXPLORE COLLECTION</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

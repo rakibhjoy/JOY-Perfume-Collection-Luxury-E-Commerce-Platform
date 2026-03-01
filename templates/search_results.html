@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search "{{ query }}" — LUXE{% endblock %}
+
+{% block content %}
+
+<section class="pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h1 class="font-serif text-3xl md:text-4xl text-white mb-2">Search Results</h1>
+            <div class="w-12 h-0.5 bg-gold mx-auto mb-4"></div>
+            <p class="text-white/50">{{ products.paginator.count }} result{{ products.paginator.count|pluralize }} for "<span class="text-gold">{{ query }}</span>"</p>
+        </div>
+
+        {% if products %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for product in products %}
+            <div class="product-card glass rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}50">
+                <a href="{{ product.get_absolute_url }}" class="block relative aspect-[3/4] overflow-hidden">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-gold/10 to-burgundy/10 flex items-center justify-center">
+                        <span class="font-serif text-5xl text-gold/10">{{ product.name|first }}</span>
+                    </div>
+                    {% endif %}
+                    {% if product.badge %}
+                    <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full
+                        {% if product.badge == 'new' %}bg-emerald-500 text-white
+                        {% elif product.badge == 'sale' %}bg-red-500 text-white
+                        {% elif product.badge == 'bestseller' %}bg-gold text-dark
+                        {% elif product.badge == 'limited' %}bg-burgundy text-white{% endif %}">
+                        {{ product.badge }}
+                    </span>
+                    {% endif %}
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <button onclick="event.preventDefault(); addToCart({{ product.id }})" class="w-full px-4 py-3 bg-gold text-dark text-sm font-bold rounded-xl">ADD TO BAG</button>
+                    </div>
+                </a>
+                <div class="p-5">
+                    <p class="text-gold/50 text-xs uppercase tracking-widest mb-1">{{ product.brand.name }}</p>
+                    <h3 class="font-serif text-white group-hover:text-gold transition-colors">
+                        <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                    </h3>
+                    <div class="flex items-center gap-2 mt-2">
+                        {% if product.discount_price %}
+                        <span class="text-gold font-bold">${{ product.discount_price }}</span>
+                        <span class="text-white/30 line-through text-sm">${{ product.price }}</span>
+                        {% else %}
+                        <span class="text-gold font-bold">${{ product.price }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if products.has_other_pages %}
+        <nav class="mt-12 flex justify-center items-center gap-2">
+            {% if products.has_previous %}
+            <a href="?q={{ query }}&page={{ products.previous_page_number }}" class="px-4 py-2 glass rounded-lg text-white/50 hover:text-gold text-sm transition-colors">← Prev</a>
+            {% endif %}
+            {% for num in products.paginator.page_range %}
+                {% if products.number == num %}
+                <span class="w-10 h-10 flex items-center justify-center bg-gold text-dark font-bold rounded-lg text-sm">{{ num }}</span>
+                {% elif num > products.number|add:'-3' and num < products.number|add:'3' %}
+                <a href="?q={{ query }}&page={{ num }}" class="w-10 h-10 flex items-center justify-center glass text-white/50 hover:text-gold rounded-lg text-sm transition-colors">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if products.has_next %}
+            <a href="?q={{ query }}&page={{ products.next_page_number }}" class="px-4 py-2 glass rounded-lg text-white/50 hover:text-gold text-sm transition-colors">Next →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-16">
+            <svg class="w-20 h-20 text-white/10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <h2 class="font-serif text-xl text-white mb-2">No results found</h2>
+            <p class="text-white/40 mb-6">Try adjusting your search terms.</p>
+            <a href="{% url 'products:shop' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-gold text-dark font-semibold rounded-full hover:bg-gold-light transition-all">BROWSE ALL</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
