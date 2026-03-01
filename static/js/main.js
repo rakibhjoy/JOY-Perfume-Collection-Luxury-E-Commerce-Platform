@@ -1,5 +1,5 @@
 /* ============================================
-   LUXE — Main JavaScript
+   JOY — Main JavaScript
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {

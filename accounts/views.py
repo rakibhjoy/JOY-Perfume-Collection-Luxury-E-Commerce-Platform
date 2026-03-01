@@ -31,7 +31,7 @@ def register_view(request):
                     user=user, session_key=None
                 )
             login(request, user)
-            messages.success(request, f'Welcome to LUXE, {user.first_name}!')
+            messages.success(request, f'Welcome to JOY, {user.first_name}!')
             return redirect('products:home')
     else:
         form = RegisterForm()

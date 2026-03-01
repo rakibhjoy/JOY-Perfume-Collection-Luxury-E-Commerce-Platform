@@ -33,7 +33,7 @@ class Command(BaseCommand):
 
         # ---- Brands ----
         brands_data = [
-            {'name': 'Maison LUXE', 'slug': 'maison-luxe', 'description': 'French luxury house since 1921'},
+            {'name': 'Maison JOY', 'slug': 'maison-joy', 'description': 'French luxury house since 1921'},
             {'name': 'NOIR Paris', 'slug': 'noir-paris', 'description': 'Dark elegance redefined'},
             {'name': 'Velvet & Rose', 'slug': 'velvet-rose', 'description': 'Romance in every drop'},
             {'name': 'Oud Royal', 'slug': 'oud-royal', 'description': 'The finest Arabian oud'},
@@ -183,11 +183,11 @@ class Command(BaseCommand):
                 'badge': 'new',
             },
             {
-                'name': 'Maison LUXE No.5',
-                'slug': 'maison-luxe-no5',
-                'brand': brands['maison-luxe'],
+                'name': 'Maison JOY No.5',
+                'slug': 'maison-joy-no5',
+                'brand': brands['maison-joy'],
                 'category': categories['eau-de-parfum'],
-                'description': 'The iconic signature scent. A timeless composition of May rose, ylang-ylang, and powdery iris with a warm amber base. Maison LUXE No.5 is the definition of French elegance — effortless, refined, unforgettable.',
+                'description': 'The iconic signature scent. A timeless composition of May rose, ylang-ylang, and powdery iris with a warm amber base. Maison JOY No.5 is the definition of French elegance — effortless, refined, unforgettable.',
                 'short_description': 'May rose, ylang-ylang & powdery iris — French elegance.',
                 'price': 380.00,
                 'size': '100ml',
@@ -295,7 +295,7 @@ class Command(BaseCommand):
                 'max_uses': 500,
             },
             {
-                'code': 'LUXE20',
+                'code': 'JOY20',
                 'discount_percentage': 20,
                 'valid_from': timezone.now(),
                 'valid_to': timezone.now() + timedelta(days=30),
@@ -316,4 +316,4 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS('  ✅ Created 3 coupons'))
         self.stdout.write(self.style.SUCCESS('\n🎉 Database seeded successfully!'))
-        self.stdout.write('  Available coupon codes: WELCOME10, LUXE20, PREMIUM15')
+        self.stdout.write('  Available coupon codes: WELCOME10, JOY20, PREMIUM15')

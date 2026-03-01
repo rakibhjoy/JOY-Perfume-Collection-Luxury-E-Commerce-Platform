@@ -1,4 +1,4 @@
-# 🌸 LUXE Perfume — Luxury E-Commerce Platform
+# 🌸 JOY Perfume Collection — Luxury E-Commerce Platform
 
 > A modern, full-featured luxury perfume e-commerce website built with **Django 5**, **Tailwind CSS**, **Alpine.js**, **GSAP**, **Swiper.js**, and **Lottie animations**. Inspired by **Dior / Chanel** luxury aesthetics with smooth Apple-like transitions.
 
@@ -207,8 +207,8 @@ perfume/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/luxe-perfume.git
-cd luxe-perfume
+git clone https://github.com/your-username/joy-perfume.git
+cd joy-perfume
 
 # 2. Create virtual environment
 python -m venv venv
@@ -234,7 +234,7 @@ python manage.py seed_data
 # 7. Create admin superuser
 python manage.py createsuperuser
 # Or non-interactive:
-# DJANGO_SUPERUSER_PASSWORD=admin123 python manage.py createsuperuser --username admin --email admin@luxe.com --noinput
+# DJANGO_SUPERUSER_PASSWORD=admin123 python manage.py createsuperuser --username admin --email admin@joy.com --noinput
 
 # 8. Start development server
 python manage.py runserver
@@ -481,7 +481,7 @@ Each status is displayed with:
 | Code | Discount | Min Purchase | Valid For |
 |------|----------|-------------|-----------|
 | `WELCOME10` | 10% off | $50 | 90 days |
-| `LUXE20` | 20% off | $150 | 30 days |
+| `JOY20` | 20% off | $150 | 30 days |
 | `PREMIUM15` | 15% off | $100 | 60 days |
 
 ---
@@ -499,7 +499,7 @@ Each status is displayed with:
 | Filter | Type | Options |
 |--------|------|---------|
 | **Category** | Dropdown links | Eau de Parfum, Eau de Toilette, Cologne, Body Mist, Gift Sets, Niche Collection |
-| **Brand** | Dropdown links | Maison LUXE, NOIR Paris, Velvet & Rose, Oud Royal, Azzura, Étoile, Saffron & Silk, Cascade |
+| **Brand** | Dropdown links | Maison JOY, NOIR Paris, Velvet & Rose, Oud Royal, Azzura, Étoile, Saffron & Silk, Cascade |
 | **Gender** | Radio buttons | Men, Women, Unisex |
 | **Fragrance Type** | Radio buttons | Woody, Floral, Citrus, Oriental, Fresh, Spicy |
 | **Price Range** | Min/Max inputs | Custom range |
@@ -724,7 +724,7 @@ This creates:
 
 **6 Categories**: Eau de Parfum, Eau de Toilette, Cologne, Body Mist, Gift Sets, Niche Collection
 
-**8 Brands**: Maison LUXE, NOIR Paris, Velvet & Rose, Oud Royal, Azzura, Étoile, Saffron & Silk, Cascade
+**8 Brands**: Maison JOY, NOIR Paris, Velvet & Rose, Oud Royal, Azzura, Étoile, Saffron & Silk, Cascade
 
 **12 Products**:
 | Product | Brand | Category | Price | Badge |
@@ -736,13 +736,13 @@ This creates:
 | Étoile D'Or | Étoile | Eau de Parfum | ~~$350~~ $299 | Sale |
 | Saffron Silk Elixir | Saffron & Silk | Niche Collection | $395 | New |
 | Cascade Fresh | Cascade | Eau de Toilette | $145 | New |
-| Maison LUXE No.5 | Maison LUXE | Eau de Parfum | $380 | Bestseller |
+| Maison JOY No.5 | Maison JOY | Eau de Parfum | $380 | Bestseller |
 | NOIR Leather & Smoke | NOIR Paris | Cologne | ~~$225~~ $195 | Sale |
 | Velvet Peony Blush | Velvet & Rose | Body Mist | $85 | — |
 | Azzura Acqua Viva | Azzura | Cologne | $195 | — |
 | Étoile Nuit Éternelle | Étoile | Eau de Parfum | $310 | New |
 
-**3 Coupons**: WELCOME10 (10%), LUXE20 (20%), PREMIUM15 (15%)
+**3 Coupons**: WELCOME10 (10%), JOY20 (20%), PREMIUM15 (15%)
 
 ---
 
@@ -764,7 +764,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 <div align="center">
 
-**Built with ❤️ and ☕ — LUXE Perfume E-Commerce**
+**Built with ❤️ and ☕ — JOY Perfume Collection E-Commerce**
 
 *Django • Tailwind CSS • Alpine.js • GSAP • Swiper.js*
 

@@ -1,6 +1,6 @@
-# 🌸 LUXE Perfume — Complete Features Documentation
+# 🌸 JOY Perfume Collection — Complete Features Documentation
 
-> Comprehensive breakdown of every feature implemented in the LUXE Perfume luxury e-commerce platform.
+> Comprehensive breakdown of every feature implemented in the JOY Perfume Collection luxury e-commerce platform.
 
 ---
 
@@ -90,7 +90,7 @@
 #### Homepage Sections
 - **Hero Section**: Full-width hero with animated text, background, CTA buttons
 - **Featured Products**: 4-product grid with product cards and quick actions
-- **About LUXE**: Split layout with Lottie animation + brand story text
+- **About JOY**: Split layout with Lottie animation + brand story text
 - **Bestseller Carousel**: Swiper.js slider with navigation arrows and pagination
 - **Shop by Category**: Category cards grid with images and product counts
 - **Flash Sale Countdown**: Countdown timer targeting a specific date
@@ -459,6 +459,6 @@ python manage.py seed_data
 
 <div align="center">
 
-**LUXE Perfume — Every Feature, Crafted with Care** 🌸
+**JOY Perfume Collection — Every Feature, Crafted with Care** 🌸
 
 </div>
